@@ -1,0 +1,25 @@
+[package]
+name = "oriel-ipc"
+version = "0.1.0"
+edition = "2024"
+description = "The sockets of the oriel desktop's services: lines of JSON, both ends"
+license = "MIT"
+
+[features]
+# The end that listens, on tokio. Without it there is only the client,
+# which needs nothing but the standard library.
+server = ["dep:tokio"]
+
+[dependencies]
+serde = "1"
+serde_json = "1"
+tokio = { version = "1", features = ["io-util", "net", "rt", "sync", "time"], optional = true }
+
+[dev-dependencies]
+serde = { version = "1", features = ["derive"] }
+tokio = { version = "1", features = ["io-util", "macros", "net", "rt", "sync", "time"] }
+
+[[test]]
+name = "both-ends"
+path = "tests/both_ends.rs"
+required-features = ["server"]
